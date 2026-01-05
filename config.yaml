@@ -1,0 +1,164 @@
+# PDF Journal Organizer Configuration
+
+# Taxonomy: Define your hierarchical topic structure
+# This maps to folder structure: /topic/subtopic/filename.pdf
+taxonomy:
+  Environmental_Engineering:
+    - Tire_Wear_Particles
+    - PFAS_PFOA
+    - Microplastics
+    - Air_Quality
+    - Water_Quality
+    - Soil_Contamination
+  
+  Computational_Modeling:
+    - PBPK_Models
+    - Fate_Transport
+    - Exposure_Assessment
+    - Monte_Carlo
+    - Sensitivity_Analysis
+    - QSARs
+  
+  Toxicology:
+    - Risk_Assessment
+    - Dose_Response
+    - Hazard_Identification
+    - Epidemiology
+    - In_Vitro
+    - In_Vivo
+  
+  Regulatory_Science:
+    - EPA_Frameworks
+    - ISO_Standards
+    - EU_REACH
+    - FDA_Guidance
+    - OECD_Guidelines
+  
+  New_Approach_Methods:
+    - NAMs
+    - Read_Across
+    - IATA
+    - AOP
+    - High_Throughput
+
+# MeSH Term Mapping: Map PubMed MeSH terms to your taxonomy
+mesh_mapping:
+  Environmental_Engineering:
+    Tire_Wear_Particles:
+      - "Particulate Matter"
+      - "Vehicle Emissions"
+      - "Rubber"
+      - "Tires"
+    PFAS_PFOA:
+      - "Fluorocarbons"
+      - "Perfluorooctanoic Acid"
+      - "PFAS"
+      - "Alkanesulfonic Acids"
+    Microplastics:
+      - "Microplastics"
+      - "Plastics"
+      - "Water Pollutants, Chemical"
+  
+  Computational_Modeling:
+    PBPK_Models:
+      - "Models, Biological"
+      - "Toxicokinetics"
+      - "Pharmacokinetics"
+    Exposure_Assessment:
+      - "Environmental Exposure"
+      - "Exposure Assessment"
+      - "Environmental Monitoring"
+  
+  Toxicology:
+    Risk_Assessment:
+      - "Risk Assessment"
+      - "Environmental Health"
+      - "Hazardous Substances"
+    Dose_Response:
+      - "Dose-Response Relationship"
+      - "No-Observed-Adverse-Effect Level"
+
+# Filename format templates
+filename_format:
+  default: "{year}-{first_author}-{title}.pdf"
+  # Available variables: {year}, {month}, {day}, {first_author}, {all_authors}, 
+  #                      {title}, {journal_abbr}, {doi}, {pmid}
+  
+  max_length: 200  # Maximum filename length
+  title_words: 10  # Maximum number of words from title
+  
+  # Character replacements for safe filenames
+  replacements:
+    ":": "-"
+    "/": "-"
+    "\\": "-"
+    "*": ""
+    "?": ""
+    '"': ""
+    "<": ""
+    ">": ""
+    "|": ""
+
+# AI Classification prompts
+prompts:
+  haiku_classification: |
+    You are classifying a scientific paper for a personal journal library.
+    
+    Based on the following abstract/text, provide a JSON response with:
+    1. primary_topic: Main research area
+    2. subtopic: Specific subdomain
+    3. confidence: 0.0-1.0 score for classification certainty
+    4. reasoning: Brief explanation
+    
+    Available topics and subtopics:
+    {taxonomy}
+    
+    Paper text:
+    {text}
+    
+    Respond ONLY with valid JSON.
+  
+  sonnet_classification: |
+    You are an expert scientific librarian specializing in environmental health,
+    toxicology, and computational modeling. Carefully analyze this paper.
+    
+    Based on the following content, provide detailed classification:
+    
+    Available taxonomy:
+    {taxonomy}
+    
+    Paper text:
+    {text}
+    
+    Provide JSON response with:
+    1. primary_topic: Best fitting main category
+    2. subtopic: Most specific subcategory
+    3. confidence: 0.0-1.0 (be conservative)
+    4. alternative_topics: List of other possible classifications
+    5. reasoning: Detailed explanation of classification choice
+    6. keywords: 5-10 key terms from the paper
+    
+    Respond ONLY with valid JSON.
+
+# Processing rules
+processing:
+  # Try DOI/PMID extraction first
+  prefer_pubmed: true
+  
+  # Model selection thresholds
+  haiku_confidence_threshold: 0.75  # Use Sonnet if below this
+  
+  # Text extraction settings
+  max_pages_extract: 3              # Extract first N pages for classification
+  min_text_length: 100              # Minimum characters to consider valid
+  
+  # Duplicate detection
+  detect_duplicates: true
+  duplicate_strategy: "skip"        # skip, overwrite, rename
+  
+  # Error handling
+  skip_on_error: false              # Stop batch on error or continue
+  create_error_report: true
+
+# Database schema version (for migrations)
+schema_version: 1

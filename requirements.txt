@@ -1,0 +1,39 @@
+# Core dependencies
+anthropic>=0.39.0          # Claude API client
+python-dotenv>=1.0.0       # Environment variable management
+pyyaml>=6.0                # Configuration file handling
+
+# PDF processing
+pypdf2>=3.0.0              # PDF text extraction
+pdfplumber>=0.11.0         # Alternative PDF parser with better table support
+pymupdf>=1.23.0            # High-performance PDF library (fitz)
+
+# Data & Database
+sqlalchemy>=2.0.0          # Database ORM
+pandas>=2.0.0              # Data manipulation (for batch analysis)
+
+# API & Web
+requests>=2.31.0           # HTTP library for PubMed API
+biopython>=1.83            # PubMed/NCBI integration (Entrez utilities)
+httpx>=0.27.0              # Modern async HTTP client
+
+# Utilities
+tqdm>=4.66.0               # Progress bars
+rich>=13.7.0               # Beautiful terminal output
+click>=8.1.0               # CLI framework
+pathlib>=1.0.1             # Modern path handling (usually stdlib)
+
+# Text processing
+regex>=2023.0.0            # Enhanced regex for DOI/PMID patterns
+unidecode>=1.3.0           # Unicode to ASCII conversion for filenames
+
+# Development dependencies
+pytest>=8.0.0              # Testing framework
+pytest-cov>=4.1.0          # Coverage reporting
+black>=24.0.0              # Code formatting
+ruff>=0.1.0                # Fast Python linter
+mypy>=1.8.0                # Type checking
+
+# Optional - for OCR support (uncomment if needed)
+# pytesseract>=0.3.10      # OCR for scanned PDFs
+# pdf2image>=1.16.0        # Convert PDF to images for OCR
