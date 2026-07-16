@@ -65,6 +65,12 @@ manual_review_queue/
 *.bak
 temp/
 scratch/
+scratchpad/
+
+# Personal labor / billing data (never commit)
+*Labor_Detail*.xlsx
+*Employee_Labor*.xlsx
+Project_Summary.xlsx
 
 # OS
 Thumbs.db
